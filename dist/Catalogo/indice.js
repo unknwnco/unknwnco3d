@@ -1,0 +1,1 @@
+window.catalogo3d = [];

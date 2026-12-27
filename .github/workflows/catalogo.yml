@@ -1,0 +1,25 @@
+name: Actualizar catálogo
+on:
+  push:
+    paths:
+      - 'dist/catalogo/**'
+      - 'actualizar-catalogo.ps1'
+      - '.github/workflows/catalogo.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  actualizar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Generar índice
+        shell: pwsh
+        run: ./actualizar-catalogo.ps1
+      - name: Guardar índice actualizado
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add dist/catalogo/indice.js
+          git diff --cached --quiet || git commit -m "Actualizar catálogo"
+          git push
