@@ -1,1 +1,0 @@
-window.catalogo3d = [];
